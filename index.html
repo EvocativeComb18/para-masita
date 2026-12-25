@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Para Masita</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/borel@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mali@5/latin-400.css">
+<style>
+:root{--blanco:#fffdfd;--rosa-claro:#fdeaea;--rosa:#f8cfcf;--coral:#f0a3a3;--rojo:#d9646b;--rojo-hondo:#b8434f;--tinta:#5e2a33}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:40px 18px;color:var(--tinta);font-family:Mali,"Comic Sans MS",cursive;overflow-x:hidden;background-color:var(--blanco);background-image: linear-gradient(90deg,rgba(240,163,163,.3) 50%,transparent 50%),linear-gradient(rgba(240,163,163,.3) 50%,transparent 50%);background-size:72px 72px}
+[hidden]{display:none!important}
+.sobre{--w:min(400px,86vw);position:relative;width:var(--w);height:calc(var(--w)*.66);margin-top:60px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;perspective:1100px;filter:drop-shadow(0 16px 22px rgba(184,67,79,.24));transition:transform .3s,opacity .45s}
+.sobre:hover{transform:translateY(-5px) rotate(-1deg)}
+.sobre:focus-visible{outline:3px solid var(--rojo-hondo);outline-offset:12px;border-radius:10px}
+.sobre span{position:absolute;display:block}
+.fondo{inset:0;background:var(--coral);border-radius:10px}
+.hoja{left:6%;right:6%;top:7%;bottom:6%;background:var(--blanco);border-radius:6px;transition:transform .8s .5s cubic-bezier(.3,.9,.3,1)}
+.bolsa{inset:0;border-radius:10px;overflow:hidden}
+.bolsa svg{display:block;width:100%;height:100%}
+.solapa{left:0;right:0;top:0;height:62%;transform-origin:top;transform-style:preserve-3d;transition:transform .6s ease-in-out,z-index 0s .3s;z-index:3}
+.solapa i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.solapa .fuera{background:var(--rosa)}
+.solapa .dentro{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,53% 4%,50% 0,47% 4%);background-color:var(--blanco);background-image: linear-gradient(90deg,rgba(217,100,107,.45) 50%,transparent 50%),linear-gradient(rgba(217,100,107,.45) 50%,transparent 50%);background-size:22px 22px}
+.sello{z-index:4;left:50%;top:60%;width:74px;height:74px;margin:-37px 0 0 -37px;transition:transform .3s,opacity .3s}
+.sello svg{width:100%;height:100%;display:block}
+.sobre:hover .sello{transform:scale(1.07)}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .sello{opacity:0;transform:scale(.6)}
+.abierto .hoja{transform:translateY(-46%)}
+.seva{opacity:0}
+.pista{margin-top:34px;text-align:center;font-size:1.05rem}
+.pista b{display:block;font:400 2rem/1.7 Borel,cursive;color:var(--rojo-hondo);padding-top:.4em}
+.pista span{background:var(--blanco);padding:4px 14px;border-radius:99px}
+.portada{display:grid;justify-items:center}
+.carta{width:min(620px,100%);filter:drop-shadow(0 18px 26px rgba(184,67,79,.2))}
+.carta.entra{animation:entra .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(70px) rotate(-2deg)}
+}
+.papel{--r:12px;background:var(--blanco);padding:clamp(44px,9vw,72px) clamp(26px,9vw,72px) clamp(48px,9vw,68px);-webkit-mask: radial-gradient(circle var(--r) at 50% 50%,#000 96%,transparent) 50% 0/calc(var(--r)*2) calc(var(--r)*2) round no-repeat,linear-gradient(#000 0 0) 0 50%/100% calc(100% - var(--r)*2) no-repeat,radial-gradient(circle var(--r) at 50% 50%,#000 96%,transparent) 50% 100%/calc(var(--r)*2) calc(var(--r)*2) round no-repeat;mask: radial-gradient(circle var(--r) at 50% 50%,#000 96%,transparent) 50% 0/calc(var(--r)*2) calc(var(--r)*2) round no-repeat,linear-gradient(#000 0 0) 0 50%/100% calc(100% - var(--r)*2) no-repeat,radial-gradient(circle var(--r) at 50% 50%,#000 96%,transparent) 50% 100%/calc(var(--r)*2) calc(var(--r)*2) round no-repeat}
+h1{font:400 clamp(2.7rem,12vw,4.1rem)/1.5 Borel,cursive;color:var(--rojo);padding-top:.35em;margin-bottom:.05em}
+.papel p{font-size:clamp(1.05rem,3.8vw,1.17rem);line-height:1.8;margin-bottom:1.15em}
+.papel mark{color:inherit;background:linear-gradient(transparent 58%,var(--rosa) 58% 92%,transparent 92%)}
+.firma{margin-top:2em}
+.firma strong{display:block;font:400 2rem/1.6 Borel,cursive;color:var(--rojo);padding-top:.35em}
+.papel .pd{margin:1.6em 0 0;padding:16px 20px;background:var(--rosa-claro);border-radius:14px;font-size:1rem;line-height:1.65}
+.cora{position:fixed;left:50%;top:50%;width:var(--t);height:var(--t);pointer-events:none;fill:var(--c);animation:vuela 1.7s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes vuela{from{transform:translate(-50%,-50%) scale(.2)}
+60%{opacity:1}
+to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--g));opacity:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+.cora{display:none}
+}
+</style>
+</head>
+<body>
+<div class="portada" id="portada" hidden>
+<button class="sobre" id="sobre" aria-label="Abrir la carta para Masita">
+<span class="fondo"></span>
+<span class="solapa"><i class="fuera"></i><i class="dentro"></i></span>
+<span class="hoja"></span>
+<span class="bolsa"><svg viewBox="0 0 400 264" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0 200 150 0 264Z" fill="#fbdcdc"/><path d="M400 0 200 150 400 264Z" fill="#fbdcdc"/>
+<path d="M0 264 186 130Q200 120 214 130L400 264Z" fill="#fdeaea"/></svg></span>
+<span class="sello"><svg viewBox="0 0 80 80" aria-hidden="true">
+<path d="M40 3c9-2 14 4 21 7s14 7 15 16-2 14-1 21-4 16-12 20-14 10-23 10-15-5-22-9S5 58 4 48s2-14 3-21 5-15 13-18 12-5 20-6Z" fill="#d9646b"/>
+<circle cx="40" cy="40" r="26" fill="none" stroke="#f0a3a3" stroke-width="2"/>
+<path d="M40 55C28 46 24 40 24 34a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-4 12-16 21Z" fill="#fdeaea"/></svg></span>
+</button>
+<div class="pista"><b>Para Masita</b><span>toca el sobre para abrirlo</span></div>
+</div>
+<main class="carta" id="carta">
+<article class="papel">
+<h1>Masita,</h1>
+<p>No sabía bien cómo empezar esto, así que empiezo por lo más fácil: me gusta mucho hablar contigo.</p>
+<p>Me gusta ver que me llegó un mensaje tuyo. Da igual si es para contarme algo importante, o que te atacó un perro, o que te iban a atropellar, <mark>siempre iluminas mis días.</mark></p>
+<p>Hay días en los que traigo mil cosas en la cabeza, y platicar contigo hace que todo pese un poquito menos. No sé si te lo había dicho, pero quería que lo supieras.</p>
+<p>No te escribo para pedirte nada. Es solo que a veces uno siente algo bonito por alguien y se lo queda guardado, y esto no me lo quería guardar.</p>
+<p>Gracias por existir, Masita. Yo me estaba ahogando cuando te conocí. Me da gusto haberte conocido.</p>
+<p class="firma">Con mucho amor,<strong>Fernando</strong></p>
+<p class="pd">P. D. Me encantan tus ojos, Masita.</p>
+</article>
+</main>
+<script>
+const portada=document.getElementById('portada'),sobre=document.getElementById('sobre'),carta=document.getElementById('carta');
+carta.hidden=true;portada.hidden=false;
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function corazones(){
+const colores=['#d9646b','#f0a3a3','#f8cfcf','#ffffff'];
+for(let i=0;i<22;i++){
+const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+s.setAttribute('viewBox','0 0 32 30');s.setAttribute('class','cora');
+s.innerHTML='<path d="M16 29C5 20 1 14 1 9a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 5-4 11-15 20Z"/>';
+const a=Math.random()*Math.PI*2,d=130+Math.random()*260;
+s.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-60}px;--g:${Math.random()*80-40}deg;--t:${14+Math.random()*20}px;--c:${colores[i%4]}`;
+document.body.append(s);setTimeout(()=>s.remove(),1800);
+}
+}
+sobre.addEventListener('click',()=>{
+if(sobre.classList.contains('abierto'))return;
+sobre.classList.add('abierto');
+setTimeout(()=>sobre.classList.add('seva'),calma?0:1350);
+setTimeout(()=>{
+portada.hidden=true;carta.hidden=false;carta.classList.add('entra');scrollTo(0,0);
+if(!calma)corazones();
+},calma?0:1750);
+});
+</script>
+</body>
+</html>
